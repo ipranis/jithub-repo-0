@@ -42,12 +42,21 @@ class Todo:
         except IndexError:
             print(f"Task {index} not found.")
 
+    def done(self, index):
+        try:
+            task = self.tasks[index - 1]
+            self.tasks[index - 1] = f"[DONE] {task}"
+            self.save_tasks()
+            print(f"Marked as done: {task}")
+        except IndexError:
+            print(f"Task {index} not found.")
+
 
 def main():
     todo = Todo()
     if len(sys.argv) < 2:
         print("Usage: python todo.py <command> [args]")
-        print("Commands: add, list, delete")
+        print("Commands: add, list, delete, done")
         return
 
     command = sys.argv[1]
@@ -56,6 +65,11 @@ def main():
         todo.add(" ".join(sys.argv[2:]))
     elif command == "list":
         todo.list_tasks()
+    elif command == "done" and len(sys.argv) > 2:
+        try:
+            todo.done(int(sys.argv[2]))
+        except ValueError:
+            print("Invalid task number")
     elif command == "delete" and len(sys.argv) > 2:
         try:
             todo.delete(int(sys.argv[2]))
