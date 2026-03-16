@@ -18,6 +18,10 @@ class Todo:
                 self.tasks = [line.strip() for line in f if line.strip()]
 
     def save_tasks(self):
+        if os.path.exists(TASKS_FILE):
+            import shutil
+
+            shutil.copy(TASKS_FILE, TASKS_FILE + ".bak")
         with open(TASKS_FILE, "w") as f:
             for task in self.tasks:
                 f.write(task + "\n")
@@ -53,12 +57,21 @@ class Todo:
         except IndexError:
             print(f"Task {index} not found.")
 
+    def undo(self):
+        if os.path.exists(TASKS_FILE + ".bak"):
+            with open(TASKS_FILE + ".bak", "r") as f:
+                self.tasks = [line.strip() for line in f if line.strip()]
+            self.save_tasks()
+            print("Undo successful")
+        else:
+            print("Nothing to undo")
+
 
 def main():
     todo = Todo()
     if len(sys.argv) < 2:
         print("Usage: python todo.py <command> [args]")
-        print("Commands: add, list, delete, done")
+        print("Commands: add, list, delete, done, undo")
         return
 
     command = sys.argv[1]
@@ -83,6 +96,8 @@ def main():
             todo.delete(int(sys.argv[2]))
         except ValueError:
             print("Invalid task number")
+    elif command == "undo":
+        todo.undo()
     else:
         print("Unknown command")
 
