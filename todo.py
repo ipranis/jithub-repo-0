@@ -22,7 +22,9 @@ class Todo:
             for task in self.tasks:
                 f.write(task + "\n")
 
-    def add(self, task):
+    def add(self, task, priority="medium"):
+        if priority in ["high", "medium", "low"]:
+            task = f"[{priority.upper()}] {task}"
         self.tasks.append(task)
         self.save_tasks()
         print(f"Added: {task}")
@@ -62,7 +64,13 @@ def main():
     command = sys.argv[1]
 
     if command == "add" and len(sys.argv) > 2:
-        todo.add(" ".join(sys.argv[2:]))
+        priority = "medium"
+        if "--high" in sys.argv:
+            priority = "high"
+        elif "--low" in sys.argv:
+            priority = "low"
+        args = [a for a in sys.argv[2:] if not a.startswith("--")]
+        todo.add(" ".join(args), priority)
     elif command == "list":
         todo.list_tasks()
     elif command == "done" and len(sys.argv) > 2:
