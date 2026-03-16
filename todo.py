@@ -35,12 +35,12 @@ class Todo:
             print(f"{i}. {task}")
 
     def delete(self, index):
-        try:
-            task = self.tasks.pop(index - 1)
-            self.save_tasks()
-            print(f"Deleted: {task}")
-        except IndexError:
+        if index < 1 or index > len(self.tasks):
             print(f"Task {index} not found.")
+            return
+        task = self.tasks.pop(index - 1)
+        self.save_tasks()
+        print(f"Deleted: {task}")
 
     def done(self, index):
         try:
